@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Tracker</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
+  .box { max-width: 700px; margin: auto; }
+  h1 { text-align: center; }
+  .card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px #0002; margin-bottom: 12px; }
+  input, select, button { padding: 8px; font-size: 14px; margin: 3px 0; }
+  input { width: 100%; box-sizing: border-box; }
+  button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  .del { background: #dc2626; }
+  .gray { background: #6b7280; }
+  .stats { display: flex; gap: 8px; margin-bottom: 12px; }
+  .stat { flex: 1; background: #fff; padding: 10px; text-align: center; border-radius: 8px; box-shadow: 0 1px 3px #0002; }
+  .stat b { display: block; font-size: 22px; }
+  .job { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .err { color: #dc2626; font-size: 14px; }
+  .row { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Job Tracker</h1>
+
+  <!-- Login / Register -->
+  <div id="authView" class="card">
+    <h3 id="authTitle">Login</h3>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password (min 6 chars)">
+    <div class="err" id="authErr"></div>
+    <button onclick="submitAuth()" id="authBtn">Login</button>
+    <button class="gray" onclick="toggleAuth()" id="toggleBtn">New user? Register</button>
+  </div>
+
+  <!-- App -->
+  <div id="appView" style="display:none">
+    <div style="text-align:right"><button class="gray" onclick="logout()">Logout</button></div>
+
+    <div class="stats">
+      <div class="stat"><b id="sApplied">0</b>Applied</div>
+      <div class="stat"><b id="sInterview">0</b>Interview</div>
+      <div class="stat"><b id="sOffer">0</b>Offer</div>
+      <div class="stat"><b id="sRejected">0</b>Rejected</div>
+    </div>
+
+    <div class="card">
+      <h3>Add Job</h3>
+      <input id="company" placeholder="Company">
+      <input id="role" placeholder="Role">
+      <select id="status">
+        <option>Applied</option><option>Interview</option>
+        <option>Offer</option><option>Rejected</option>
+      </select>
+      <button onclick="addJob()">Add Job</button>
+    </div>
+
+    <div class="row">
+      <input id="search" placeholder="Search company or role..." oninput="loadJobs()">
+      <select id="filter" onchange="loadJobs()" style="width:140px">
+        <option value="">All</option><option>Applied</option>
+        <option>Interview</option><option>Offer</option><option>Rejected</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+const STATUSES = ["Applied", "Interview", "Offer", "Rejected"];
+let token = localStorage.getItem("token");
+let isRegister = false;
+
+function show() {
+  document.getElementById("authView").style.display = token ? "none" : "block";
+  document.getElementById("appView").style.display = token ? "block" : "none";
+  if (token) { loadJobs(); loadStats(); }
+}
+
+function toggleAuth() {
+  isRegister = !isRegister;
+  document.getElementById("authTitle").textContent = isRegister ? "Register" : "Login";
+  document.getElementById("authBtn").textContent = isRegister ? "Register" : "Login";
+  document.getElementById("toggleBtn").textContent = isRegister ? "Have an account? Login" : "New user? Register";
+  document.getElementById("authErr").textContent = "";
+}
+
+async function api(path, method = "GET", body) {
+  const res = await fetch(path, {
+    method,
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (res.status === 401) { logout(); return null; }
+  return res.json();
+}
+
+async function submitAuth() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const res = await fetch(isRegister ? "/api/register" : "/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+  const data = await res.json();
+  if (data.token) {
+    token = data.token;
+    localStorage.setItem("token", token);
+    show();
+  } else {
+    document.getElementById("authErr").textContent = data.error || "Something went wrong";
+  }
+}
+
+function logout() {
+  token = null;
+  localStorage.removeItem("token");
+  show();
+}
+
+async function loadJobs() {
+  const q = document.getElementById("search").value;
+  const status = document.getElementById("filter").value;
+  const jobs = await api(`/api/jobs?q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}`);
+  if (!jobs) return;
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  jobs.forEach(j => {
+    const div = document.createElement("div");
+    div.className = "card job";
+
+    const info = document.createElement("div");
+    const b = document.createElement("b");
+    b.textContent = j.company;
+    info.appendChild(b);
+    info.appendChild(document.createTextNode(" - " + j.role));
+
+    const actions = document.createElement("div");
+    const sel = document.createElement("select");
+    STATUSES.forEach(s => {
+      const o = document.createElement("option");
+      o.textContent = s;
+      if (s === j.status) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.onchange = async () => { await api("/api/jobs/" + j.id, "PUT", { status: sel.value }); loadJobs(); loadStats(); };
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "del";
+    del.onclick = async () => { await api("/api/jobs/" + j.id, "DELETE"); loadJobs(); loadStats(); };
+
+    actions.appendChild(sel);
+    actions.appendChild(del);
+    div.appendChild(info);
+    div.appendChild(actions);
+    list.appendChild(div);
+  });
+}
+
+async function loadStats() {
+  const rows = await api("/api/stats");
+  if (!rows) return;
+  STATUSES.forEach(s => {
+    const r = rows.find(x => x.status === s);
+    document.getElementById("s" + s).textContent = r ? r.count : 0;
+  });
+}
+
+async function addJob() {
+  const company = document.getElementById("company").value.trim();
+  const role = document.getElementById("role").value.trim();
+  const status = document.getElementById("status").value;
+  if (!company || !role) return alert("Company and role required");
+  await api("/api/jobs", "POST", { company, role, status });
+  document.getElementById("company").value = "";
+  document.getElementById("role").value = "";
+  loadJobs(); loadStats();
+}
+
+show();
+</script>
+</body>
+</html>
