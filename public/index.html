@@ -7,25 +7,21 @@
 <style>
   * { box-sizing: border-box; }
   body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 24px; min-height: 100vh; color: #1f2937;
-         background: linear-gradient(135deg, #0f172a, #4c1d95, #7c3aed) fixed; }
+         background: radial-gradient(circle at 70% 0%, #1e40af, #0a1230 65%) fixed; }
   .box { max-width: 760px; margin: auto; }
-  h1 { text-align: center; color: #fff; font-size: 40px; margin-bottom: 4px; }
-  h1::after { content: "Track every application. Land your dream job."; display: block; font-size: 15px; font-weight: 400; color: #ddd6fe; }
-  .card, .stat { background: #fffffff2; border-radius: 16px; box-shadow: 0 10px 30px #0004; }
+  h1 { text-align: center; color: #fff; font-size: 40px; margin-bottom: 16px; }
+  .card, .stat { background: #fffffff2; border: 1px solid #38bdf855; border-radius: 16px; box-shadow: 0 10px 30px #0004; }
   .card { padding: 18px; margin-bottom: 14px; }
   input, select, button { padding: 11px; font-size: 14px; border-radius: 10px; margin: 4px 0; }
   input, select { border: 1px solid #d1d5db; background: #fff; }
   input { width: 100%; }
-  input:focus, select:focus { outline: 3px solid #a78bfa; }
-  button { background: #7c3aed; color: #fff; border: 0; cursor: pointer; font-weight: 600; transition: .2s; }
-  button:hover { transform: translateY(-2px); filter: brightness(1.15); }
+  input:focus, select:focus { outline: 3px solid #38bdf8; }
+  button { background: linear-gradient(90deg, #2563eb, #0ea5e9); color: #fff; border: 0; border-radius: 24px; padding: 11px 20px; cursor: pointer; font-weight: 600; }
+  button:hover { filter: brightness(1.15); }
   .del { background: #dc2626; margin-left: 6px; }
-  .gray { background: #475569; }
+  .gray { background: #334155; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 14px; }
-  .stat { padding: 14px; text-align: center; border-top: 5px solid #3b82f6; }
-  .stat:nth-child(2) { border-color: #f59e0b; }
-  .stat:nth-child(3) { border-color: #22c55e; }
-  .stat:nth-child(4) { border-color: #ef4444; }
+  .stat { padding: 14px; text-align: center; border-top: 5px solid #38bdf8; }
   .stat b { display: block; font-size: 28px; }
   .job { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .row { display: flex; gap: 8px; margin-bottom: 10px; }
@@ -37,7 +33,6 @@
 <div class="box">
   <h1>Job Tracker</h1>
 
-  <!-- Login / Register -->
   <div id="authView" class="card">
     <h3 id="authTitle">Login</h3>
     <input id="email" type="email" placeholder="Email">
@@ -47,17 +42,14 @@
     <button class="gray" onclick="toggleAuth()" id="toggleBtn">New user? Register</button>
   </div>
 
-  <!-- App -->
   <div id="appView" style="display:none">
     <div style="text-align:right"><button class="gray" onclick="logout()">Logout</button></div>
-
     <div class="stats">
       <div class="stat"><b id="sApplied">0</b>Applied</div>
       <div class="stat"><b id="sInterview">0</b>Interview</div>
       <div class="stat"><b id="sOffer">0</b>Offer</div>
       <div class="stat"><b id="sRejected">0</b>Rejected</div>
     </div>
-
     <div class="card">
       <h3>Add Job</h3>
       <input id="company" placeholder="Company">
@@ -68,7 +60,6 @@
       </select>
       <button onclick="addJob()">Add Job</button>
     </div>
-
     <div class="row">
       <input id="search" placeholder="Search company or role..." oninput="loadJobs()">
       <select id="filter" onchange="loadJobs()" style="width:140px">
@@ -82,21 +73,22 @@
 
 <script>
 const STATUSES = ["Applied", "Interview", "Offer", "Rejected"];
+const $ = id => document.getElementById(id);
 let token = localStorage.getItem("token");
 let isRegister = false;
 
 function show() {
-  document.getElementById("authView").style.display = token ? "none" : "block";
-  document.getElementById("appView").style.display = token ? "block" : "none";
+  $("authView").style.display = token ? "none" : "block";
+  $("appView").style.display = token ? "block" : "none";
   if (token) { loadJobs(); loadStats(); }
 }
 
 function toggleAuth() {
   isRegister = !isRegister;
-  document.getElementById("authTitle").textContent = isRegister ? "Register" : "Login";
-  document.getElementById("authBtn").textContent = isRegister ? "Register" : "Login";
-  document.getElementById("toggleBtn").textContent = isRegister ? "Have an account? Login" : "New user? Register";
-  document.getElementById("authErr").textContent = "";
+  $("authTitle").textContent = isRegister ? "Register" : "Login";
+  $("authBtn").textContent = isRegister ? "Register" : "Login";
+  $("toggleBtn").textContent = isRegister ? "Have an account? Login" : "New user? Register";
+  $("authErr").textContent = "";
 }
 
 async function api(path, method = "GET", body) {
@@ -110,12 +102,10 @@ async function api(path, method = "GET", body) {
 }
 
 async function submitAuth() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
   const res = await fetch(isRegister ? "/api/register" : "/api/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password })
+    body: JSON.stringify({ email: $("email").value, password: $("password").value })
   });
   const data = await res.json();
   if (data.token) {
@@ -123,7 +113,7 @@ async function submitAuth() {
     localStorage.setItem("token", token);
     show();
   } else {
-    document.getElementById("authErr").textContent = data.error || "Something went wrong";
+    $("authErr").textContent = data.error || "Something went wrong";
   }
 }
 
@@ -134,12 +124,11 @@ function logout() {
 }
 
 async function loadJobs() {
-  const q = document.getElementById("search").value;
-  const status = document.getElementById("filter").value;
-  const jobs = await api(`/api/jobs?q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}`);
+  const q = encodeURIComponent($("search").value);
+  const status = encodeURIComponent($("filter").value);
+  const jobs = await api(`/api/jobs?q=${q}&status=${status}`);
   if (!jobs) return;
-  const list = document.getElementById("list");
-  list.innerHTML = "";
+  $("list").innerHTML = "";
   jobs.forEach(j => {
     const div = document.createElement("div");
     div.className = "card job";
@@ -147,17 +136,10 @@ async function loadJobs() {
     const info = document.createElement("div");
     const b = document.createElement("b");
     b.textContent = j.company;
-    info.appendChild(b);
-    info.appendChild(document.createTextNode(" - " + j.role));
+    info.append(b, " - " + j.role);
 
-    const actions = document.createElement("div");
     const sel = document.createElement("select");
-    STATUSES.forEach(s => {
-      const o = document.createElement("option");
-      o.textContent = s;
-      if (s === j.status) o.selected = true;
-      sel.appendChild(o);
-    });
+    STATUSES.forEach(s => sel.add(new Option(s, s, false, s === j.status)));
     sel.onchange = async () => { await api("/api/jobs/" + j.id, "PUT", { status: sel.value }); loadJobs(); loadStats(); };
 
     const del = document.createElement("button");
@@ -165,11 +147,10 @@ async function loadJobs() {
     del.className = "del";
     del.onclick = async () => { await api("/api/jobs/" + j.id, "DELETE"); loadJobs(); loadStats(); };
 
-    actions.appendChild(sel);
-    actions.appendChild(del);
-    div.appendChild(info);
-    div.appendChild(actions);
-    list.appendChild(div);
+    const actions = document.createElement("div");
+    actions.append(sel, del);
+    div.append(info, actions);
+    $("list").append(div);
   });
 }
 
@@ -178,22 +159,22 @@ async function loadStats() {
   if (!rows) return;
   STATUSES.forEach(s => {
     const r = rows.find(x => x.status === s);
-    document.getElementById("s" + s).textContent = r ? r.count : 0;
+    $("s" + s).textContent = r ? r.count : 0;
   });
 }
 
 async function addJob() {
-  const company = document.getElementById("company").value.trim();
-  const role = document.getElementById("role").value.trim();
-  const status = document.getElementById("status").value;
+  const company = $("company").value.trim();
+  const role = $("role").value.trim();
   if (!company || !role) return alert("Company and role required");
-  await api("/api/jobs", "POST", { company, role, status });
-  document.getElementById("company").value = "";
-  document.getElementById("role").value = "";
+  await api("/api/jobs", "POST", { company, role, status: $("status").value });
+  $("company").value = "";
+  $("role").value = "";
   loadJobs(); loadStats();
 }
 
 show();
 </script>
+<script src="landing.js"></script>
 </body>
 </html>
