@@ -5,21 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Tracker</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
-  .box { max-width: 700px; margin: auto; }
-  h1 { text-align: center; }
-  .card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px #0002; margin-bottom: 12px; }
-  input, select, button { padding: 8px; font-size: 14px; margin: 3px 0; }
-  input { width: 100%; box-sizing: border-box; }
-  button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
-  .del { background: #dc2626; }
-  .gray { background: #6b7280; }
-  .stats { display: flex; gap: 8px; margin-bottom: 12px; }
-  .stat { flex: 1; background: #fff; padding: 10px; text-align: center; border-radius: 8px; box-shadow: 0 1px 3px #0002; }
-  .stat b { display: block; font-size: 22px; }
-  .job { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+ <style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 24px; min-height: 100vh; color: #1f2937;
+         background: linear-gradient(135deg, #0f172a, #4c1d95, #7c3aed) fixed; }
+  .box { max-width: 760px; margin: auto; }
+  h1 { text-align: center; color: #fff; font-size: 40px; margin-bottom: 4px; }
+  h1::after { content: "Track every application. Land your dream job."; display: block; font-size: 15px; font-weight: 400; color: #ddd6fe; }
+  .card, .stat { background: #fffffff2; border-radius: 16px; box-shadow: 0 10px 30px #0004; }
+  .card { padding: 18px; margin-bottom: 14px; }
+  input, select, button { padding: 11px; font-size: 14px; border-radius: 10px; margin: 4px 0; }
+  input, select { border: 1px solid #d1d5db; background: #fff; }
+  input { width: 100%; }
+  input:focus, select:focus { outline: 3px solid #a78bfa; }
+  button { background: #7c3aed; color: #fff; border: 0; cursor: pointer; font-weight: 600; transition: .2s; }
+  button:hover { transform: translateY(-2px); filter: brightness(1.15); }
+  .del { background: #dc2626; margin-left: 6px; }
+  .gray { background: #475569; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 14px; }
+  .stat { padding: 14px; text-align: center; border-top: 5px solid #3b82f6; }
+  .stat:nth-child(2) { border-color: #f59e0b; }
+  .stat:nth-child(3) { border-color: #22c55e; }
+  .stat:nth-child(4) { border-color: #ef4444; }
+  .stat b { display: block; font-size: 28px; }
+  .job { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .row { display: flex; gap: 8px; margin-bottom: 10px; }
   .err { color: #dc2626; font-size: 14px; }
-  .row { display: flex; gap: 8px; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 30px; } }
 </style>
 </head>
 <body>
