@@ -2,7 +2,7 @@
 
 A full-stack web app to track job applications. Users can register, log in, and manage their applications with status updates, search, filters and a dashboard.
 
-**Live Demo:** https://NEE-RENDER-LINK.onrender.com
+**Live Demo:** https://job-tracker-das8.onrender.com
 (Free hosting, so the first load may take 30-50 seconds.)
 
 ## Features
