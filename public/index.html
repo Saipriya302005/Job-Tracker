@@ -6,37 +6,49 @@
 <title>Job Portal</title>
 <style>
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { font: 14px 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-  input, select, textarea, button { font: inherit; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+  input, select, textarea, button { font: inherit; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
   button { cursor: pointer; font-weight: 600; }
   .primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 10px; }
-  #authView { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
+  .card { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 12px; box-shadow: 0 4px 14px #0001; }
+  .dark { color: #fff; text-align: center; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
+  #authView { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
   #authView .card { width: 100%; max-width: 380px; display: grid; gap: 10px; }
-  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
   nav a { color: #475569; text-decoration: none; }
   .brand { font-size: 17px; font-weight: 700; margin-right: auto; }
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1200px; margin: 16px auto; padding: 0 16px; }
+  .hero { padding: 80px 16px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 52px); margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; max-width: 700px; margin: 24px auto 12px; }
   .bar input { flex: 1; min-width: 200px; }
-  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 14px; max-width: 1200px; margin: auto; padding: 0 16px; align-items: start; }
+  .pills button { border-radius: 20px; margin: 4px; background: #ffffff22; color: #fff; }
+  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 14px; max-width: 1200px; margin: 30px auto; padding: 0 16px; align-items: start; scroll-margin-top: 70px; }
   .side, #detail { position: sticky; top: 70px; }
   .side label { display: block; margin: 8px 0; }
-  .job { cursor: pointer; display: flex; gap: 12px; }
-  .job:hover, .job.on { border-color: #2563eb; }
+  .job { cursor: pointer; display: flex; gap: 12px; transition: .2s; }
+  .job:hover, .job.on { border-color: #2563eb; transform: translateY(-2px); }
   .logo { flex: none; width: 40px; height: 40px; border-radius: 8px; background: #dbeafe; color: #1d4ed8; display: grid; place-items: center; font-weight: 700; }
   .chip { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 2px 8px; margin: 4px 4px 0 0; font-size: 12px; }
   .muted { color: #64748b; }
-  .sec { max-width: 1200px; margin: 30px auto; padding: 0 16px; }
+  .sec { max-width: 1000px; margin: 30px auto; padding: 0 16px; scroll-margin-top: 70px; }
+  .sec h2 { text-align: center; font-size: 28px; }
+  .how { padding: 70px 16px; border-radius: 50% 50% 0 0 / 50px 50px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; max-width: 1000px; margin: auto; }
+  details.card { cursor: pointer; }
+  footer { padding: 30px; }
   #form { display: grid; gap: 8px; }
+  .reveal { opacity: 0; transform: translateY(40px); transition: .8s; }
+  .reveal.show { opacity: 1; transform: none; }
   @media (max-width: 900px) { .work { grid-template-columns: 1fr; } .side, #detail { position: static; } }
 </style>
 </head>
 <body>
 
-<div id="authView">
+<div id="authView" class="dark">
   <div class="card">
     <h2>🌀 Job Portal</h2>
-    <span id="authTitle" class="muted">Sign in to continue</span>
+    <span id="authTitle" class="muted">Sign in to continue your career journey</span>
     <input id="email" type="email" placeholder="Email address">
     <input id="password" type="password" placeholder="Password (minimum 6 characters)">
     <select id="roleSelect" hidden>
@@ -52,6 +64,20 @@
 <div id="portal" hidden>
   <nav><span class="brand">🌀 Job Portal</span><a href="#work">Jobs</a><a href="#appsSec" id="appsLink"></a><button id="logoutBtn">Sign Out</button></nav>
 
+  <header class="hero dark">
+    <h1 id="heroTitle"></h1>
+    <p>Discover opportunities, apply with confidence and track your progress.</p>
+    <div class="bar">
+      <input id="search" placeholder="Role, skill or company">
+      <input id="place" placeholder="Location">
+      <button class="primary" id="findBtn">Find Jobs</button>
+    </div>
+    <div class="pills">
+      <button data-q="">All</button><button data-q="developer">Development</button>
+      <button data-q="support">Support</button><button data-q="marketing">Marketing</button>
+    </div>
+  </header>
+
   <section class="sec" id="postSec">
     <div class="card" id="form">
       <h3>Post a Job</h3>
@@ -64,11 +90,6 @@
       <button class="primary" id="postBtn">Publish Job</button>
     </div>
   </section>
-
-  <div class="bar">
-    <input id="search" placeholder="Role, skill or company">
-    <input id="place" placeholder="Location">
-  </div>
 
   <div class="work" id="work">
     <aside class="card side">
@@ -88,6 +109,25 @@
     <h2 id="appsTitle"></h2>
     <div id="apps"></div>
   </section>
+
+  <section class="how dark reveal">
+    <h2>How to Get Hired</h2>
+    <div class="grid">
+      <div class="card">📝<h3>1. Prepare</h3>Keep your resume clear and current.</div>
+      <div class="card">🔍<h3>2. Search</h3>Find roles that match your skills.</div>
+      <div class="card">📨<h3>3. Apply</h3>Share your resume with the employer.</div>
+      <div class="card">📊<h3>4. Track</h3>Follow your application status.</div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>Frequently Asked Questions</h2>
+    <details class="card"><summary>Can freshers apply?</summary><p>Yes. Apply for roles that match your skills.</p></details>
+    <details class="card"><summary>What should my resume include?</summary><p>Contact details, education, skills and projects.</p></details>
+    <details class="card"><summary>Is there an application fee?</summary><p>Genuine employers do not charge a fee. Never pay for a job offer.</p></details>
+  </section>
+
+  <footer class="dark">🌀 Job Portal</footer>
 </div>
 
 <script>
@@ -96,7 +136,8 @@ const esc = s => String(s || "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const SAMPLES = [
   { id: -1, title: "Frontend Developer", company: "Sample Company", location: "Hyderabad", salary: "₹3-5 LPA", skills: "HTML, CSS, JavaScript", description: "Build and maintain web interfaces." },
   { id: -2, title: "Backend Developer", company: "Sample Company", location: "Bengaluru (Hybrid)", salary: "₹4-6 LPA", skills: "Node.js, Express, SQL", description: "Develop APIs and manage data." },
-  { id: -3, title: "Support Associate", company: "Sample Company", location: "Remote", salary: "₹3 LPA", skills: "Communication, English", description: "Help customers with their queries." }
+  { id: -3, title: "Support Associate", company: "Sample Company", location: "Remote", salary: "₹3 LPA", skills: "Communication, English", description: "Help customers with their queries." },
+  { id: -4, title: "Marketing Intern", company: "Sample Company", location: "Chennai", salary: "₹10k/month", skills: "Marketing, Canva", description: "Support social media campaigns." }
 ];
 let token = localStorage.getItem("token"), role = localStorage.getItem("role");
 let saved = JSON.parse(localStorage.getItem("saved") || "[]");
@@ -116,7 +157,9 @@ function show() {
   $("portal").hidden = !inside;
   if (!inside) return;
   $("postSec").hidden = role !== "recruiter";
+  $("heroTitle").textContent = role === "recruiter" ? "Hire the right talent" : "Find your next opportunity";
   last = "";
+  render();
   load();
 }
 
@@ -176,7 +219,7 @@ function render() {
   $("apps").innerHTML = apps.map(a => `<div class="card"><b>${esc(a.title)}</b> · ${esc(a.company)}<br>` + (hiring
     ? `${esc(a.email)} · <a href="${esc(a.resume)}" target="_blank" rel="noopener">View resume</a>
        <select onchange="setStatus(${a.id}, this)">${["Applied", "Viewed", "Shortlisted", "Rejected"].map(s => `<option ${s === a.status ? "selected" : ""}>${s}</option>`).join("")}</select>`
-    : `Status: <b>${esc(a.status)}</b>`) + `</div>`).join("") || "<p>No applications yet.</p>";
+    : `Status: <b>${esc(a.status)}</b>`) + `</div>`).join("") || `<p style="text-align:center">No applications yet.</p>`;
 }
 
 function pick(id) { selected = id; render(); if (innerWidth < 900) $("detail").scrollIntoView(); }
@@ -209,7 +252,7 @@ $("toggleBtn").onclick = () => {
   $("roleSelect").hidden = !isRegister;
   $("authBtn").textContent = isRegister ? "Register" : "Sign In";
   $("toggleBtn").textContent = isRegister ? "I already have an account" : "Create an account";
-  $("authTitle").textContent = isRegister ? "Create your account" : "Sign in to continue";
+  $("authTitle").textContent = isRegister ? "Create your account" : "Sign in to continue your career journey";
   $("authErr").textContent = "";
 };
 $("authBtn").onclick = async () => {
@@ -233,9 +276,13 @@ $("postBtn").onclick = async () => {
   }
 };
 $("logoutBtn").onclick = logout;
+$("findBtn").onclick = () => $("work").scrollIntoView();
 ["search", "place"].forEach(i => $(i).oninput = render);
 document.querySelectorAll(".side input, .side select").forEach(c => c.onchange = render);
-setInterval(load, 10000); // prathi 10 seconds ki live update
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("search").value = b.dataset.q; render(); $("work").scrollIntoView(); });
+const watcher = new IntersectionObserver(items => items.forEach(i => i.isIntersecting && i.target.classList.add("show")));
+document.querySelectorAll(".reveal").forEach(x => watcher.observe(x));
+setInterval(load, 10000);
 show();
 </script>
 </body>
