@@ -13,10 +13,11 @@
   #authView .card { width: 100%; max-width: 390px; padding: 28px; color: #1f2937; }
   nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 8px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
   .brand svg { width: 34px; height: 34px; vertical-align: middle; margin-right: 8px; }
-  .hero { padding: 80px 20px; }
+  .hero { padding: 90px 20px; }
   .hero h1 { font-size: clamp(28px, 6vw, 50px); margin: 0; }
-  .sec { max-width: 860px; margin: auto; padding: 40px 20px; }
+  .sec { max-width: 960px; margin: auto; padding: 40px 20px; }
   .sec h2 { text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   .card, details { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 14px #0001; padding: 18px; margin-bottom: 12px; }
   input, select, textarea, button { font: inherit; font-size: 14px; padding: 11px; border-radius: 10px; margin: 4px 0; }
   input, select, textarea { width: 100%; border: 1px solid #cbd5e1; background: #fff; }
@@ -24,6 +25,7 @@
   .gray { background: #475569; }
   .del { background: #dc2626; }
   .err { color: #dc2626; }
+  .pills { text-align: center; }
 </style>
 </head>
 <body>
@@ -68,7 +70,12 @@
   <section class="sec">
     <h2 id="jobsTitle"></h2>
     <input id="search" placeholder="Search by title, skill or location">
-    <div id="jobs"></div>
+    <p class="pills">
+      <button data-q="">All</button> <button data-q="developer">Development</button>
+      <button data-q="excel">Office</button> <button data-q="communication">Support</button>
+      <button data-q="marketing">Marketing</button>
+    </p>
+    <div id="jobs" class="grid"></div>
   </section>
 
   <section class="sec">
@@ -77,8 +84,18 @@
   </section>
 
   <section class="sec">
+    <h2>How to Get Hired</h2>
+    <div class="grid">
+      <div class="card">📝<h3>1. Prepare</h3>Keep your resume clear and up to date.</div>
+      <div class="card">🔍<h3>2. Search</h3>Find roles that match your skills.</div>
+      <div class="card">📨<h3>3. Apply</h3>Share your resume link with the employer.</div>
+      <div class="card">📊<h3>4. Track</h3>Follow the status of your application.</div>
+    </div>
+  </section>
+
+  <section class="sec">
     <h2>Frequently Asked Questions</h2>
-    <details><summary>Can freshers apply?</summary><p>Yes. Review the required skills for each role and apply where you are a good fit.</p></details>
+    <details><summary>Can freshers apply?</summary><p>Yes. Review the required skills and apply where you are a good fit.</p></details>
     <details><summary>What should my resume include?</summary><p>Your contact details, education, skills and projects.</p></details>
     <details><summary>Is there an application fee?</summary><p>Genuine employers do not charge a fee. Never pay anyone for a job offer.</p></details>
   </section>
@@ -86,6 +103,12 @@
 
 <script>
 const BRAND = "Job Portal";
+const SAMPLES = [
+  { title: "Frontend Developer", company: "Sample Company", location: "Hyderabad", salary: "₹3-5 LPA", skills: "HTML, CSS, JavaScript", description: "Build web pages and user interfaces." },
+  { title: "Data Entry Operator", company: "Sample Company", location: "Chennai", salary: "₹2 LPA", skills: "Typing, Excel", description: "Maintain accurate records." },
+  { title: "Customer Support Associate", company: "Sample Company", location: "Remote", salary: "₹3 LPA", skills: "Communication, English", description: "Assist customers with their queries." },
+  { title: "Marketing Intern", company: "Sample Company", location: "Bengaluru", salary: "₹10k/month", skills: "Marketing, Canva", description: "Support social media campaigns." }
+];
 const $ = id => document.getElementById(id);
 const esc = s => String(s || "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 let token = localStorage.getItem("token");
@@ -134,12 +157,12 @@ async function load() {
 
 function showJobs() {
   const q = $("search").value.toLowerCase();
-  const found = postings.filter(j => `${j.title} ${j.skills} ${j.location}`.toLowerCase().includes(q));
+  const list = !postings.length && role !== "recruiter" ? SAMPLES : postings;
+  const found = list.filter(j => `${j.title} ${j.skills} ${j.location}`.toLowerCase().includes(q));
   $("jobs").innerHTML = found.map(j => {
-    const applied = applications.some(a => a.posting_id === j.id);
-    const action = role === "recruiter"
-      ? `<button class="del" onclick="removeJob(${j.id})">Remove Listing</button>`
-      : applied ? `<b>✓ Application submitted</b>`
+    const action = !j.id ? `<small>Sample listing, not a real opening</small>`
+      : role === "recruiter" ? `<button class="del" onclick="removeJob(${j.id})">Remove Listing</button>`
+      : applications.some(a => a.posting_id === j.id) ? `<b>✓ Application submitted</b>`
       : `<button onclick="apply(${j.id})">Apply Now</button>`;
     return `<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.company)} · ${esc(j.location)} · ${esc(j.salary)}</p>
       <p><b>Skills:</b> ${esc(j.skills)}</p><p>${esc(j.description)}</p>${action}</div>`;
@@ -154,7 +177,7 @@ function showApps() {
            .map(s => `<option ${s === a.status ? "selected" : ""}>${s}</option>`).join("")}</select>`
       : `<p>Status: <b>${esc(a.status)}</b></p>`;
     return `<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.company)}</p>${detail}</div>`;
-  }).join("") || `<p>No applications yet.</p>`;
+  }).join("") || `<p style="text-align:center">No applications yet.</p>`;
 }
 
 async function apply(id) {
@@ -212,6 +235,7 @@ $("postBtn").onclick = async () => {
   }
 };
 
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("search").value = b.dataset.q; showJobs(); });
 $("logoutBtn").onclick = logout;
 $("search").oninput = showJobs;
 show();
