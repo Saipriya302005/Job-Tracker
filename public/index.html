@@ -3,70 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Portal</title>
+<title>Job Portal | Your next opportunity starts here</title>
 <style>
+  :root { --blue: #2563eb; --purple: #7c3aed; --navy: #0b1020; --line: #e2e8f0; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font: 14px 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-  input, select, textarea, button { font: inherit; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
-  button { cursor: pointer; font-weight: 600; }
-  .primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-  .card { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 12px; box-shadow: 0 4px 14px #0001; }
-  .dark { color: #fff; text-align: center; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
-  #authView { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  #authView .card { width: 100%; max-width: 380px; display: grid; gap: 10px; }
-  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
-  nav a { color: #475569; text-decoration: none; }
-  .brand { font-size: 17px; font-weight: 700; margin-right: auto; }
-  .hero { padding: 80px 16px; }
-  .hero h1 { font-size: clamp(30px, 6vw, 52px); margin: 0; }
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; max-width: 700px; margin: 24px auto 12px; }
-  .bar input { flex: 1; min-width: 200px; }
-  .pills button { border-radius: 20px; margin: 4px; background: #ffffff22; color: #fff; }
-  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 14px; max-width: 1200px; margin: 30px auto; padding: 0 16px; align-items: start; scroll-margin-top: 70px; }
-  .side, #detail { position: sticky; top: 70px; }
+  body { font: 15px/1.5 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  input, select, textarea, button { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #0f172a; }
+  button { cursor: pointer; font-weight: 600; transition: .2s; }
+  button:hover { transform: translateY(-1px); }
+  .primary { background: linear-gradient(90deg, var(--blue), var(--purple)); border: 0; color: #fff; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 12px; box-shadow: 0 6px 20px #0f172a0d; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+  .brand svg { width: 32px; height: 32px; }
+  .grad { background: linear-gradient(90deg, #60a5fa, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dark { background: var(--navy); color: #fff; }
+
+  #authView { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .left { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 60px; }
+  .left h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.15; margin: 20px 0 10px; }
+  .right { display: flex; align-items: center; justify-content: center; padding: 24px; background: #fff; }
+  .right form { width: 100%; max-width: 360px; display: grid; gap: 10px; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: float 9s ease-in-out infinite alternate; }
+  .o1 { width: 380px; height: 380px; background: var(--blue); top: -80px; left: -60px; }
+  .o2 { width: 340px; height: 340px; background: var(--purple); bottom: -80px; right: -40px; animation-delay: -4s; }
+  @keyframes float { to { transform: translate(40px, 30px) scale(1.1); } }
+
+  nav { position: sticky; top: 0; z-index: 9; display: flex; gap: 18px; align-items: center; padding: 10px 24px; background: #ffffffee; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav a { color: #475569; text-decoration: none; font-weight: 500; }
+  nav .brand { margin-right: auto; }
+  .hero { position: relative; overflow: hidden; min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 16px; }
+  .hero > * { position: relative; }
+  .hero h1 { font-size: clamp(34px, 6.5vw, 72px); line-height: 1.1; margin: 0 0 14px; }
+  .hero p { color: #cbd5e1; max-width: 560px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 720px; margin: 26px 0 14px; padding: 8px; border-radius: 16px; background: #ffffff1a; border: 1px solid #ffffff33; }
+  .bar input { flex: 1; min-width: 180px; border: 0; }
+  .pills button { border-radius: 20px; margin: 4px; background: #ffffff1a; border: 1px solid #ffffff33; color: #fff; }
+  .hint { margin-top: 30px; color: #94a3b8; animation: bob 1.6s infinite; }
+  @keyframes bob { 50% { transform: translateY(8px); } }
+
+  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 16px; max-width: 1200px; margin: 40px auto; padding: 0 16px; align-items: start; scroll-margin-top: 70px; }
+  .side, #detail { position: sticky; top: 72px; }
   .side label { display: block; margin: 8px 0; }
   .job { cursor: pointer; display: flex; gap: 12px; transition: .2s; }
-  .job:hover, .job.on { border-color: #2563eb; transform: translateY(-2px); }
-  .logo { flex: none; width: 40px; height: 40px; border-radius: 8px; background: #dbeafe; color: #1d4ed8; display: grid; place-items: center; font-weight: 700; }
+  .job:hover, .job.on { border-color: var(--purple); transform: translateY(-2px); }
+  .logo { flex: none; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #dbeafe, #ede9fe); color: var(--purple); display: grid; place-items: center; font-weight: 700; }
   .chip { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 2px 8px; margin: 4px 4px 0 0; font-size: 12px; }
   .muted { color: #64748b; }
-  .sec { max-width: 1000px; margin: 30px auto; padding: 0 16px; scroll-margin-top: 70px; }
-  .sec h2 { text-align: center; font-size: 28px; }
-  .how { padding: 70px 16px; border-radius: 50% 50% 0 0 / 50px 50px 0 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; max-width: 1000px; margin: auto; }
+  .sec { max-width: 1000px; margin: 40px auto; padding: 0 16px; scroll-margin-top: 70px; }
+  .sec h2, .band h2 { text-align: center; font-size: 30px; margin-bottom: 24px; }
+  .band { padding: 80px 16px; border-radius: 50% 50% 0 0 / 50px 50px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 1000px; margin: auto; }
+  .band .card { background: #ffffff10; border-color: #ffffff22; box-shadow: none; color: #fff; }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--blue), var(--purple)); }
+  .team .card { text-align: center; }
+  .team a { color: var(--purple); }
   details.card { cursor: pointer; }
-  footer { padding: 30px; }
+  footer { text-align: center; padding: 36px 16px; color: #94a3b8; }
   #form { display: grid; gap: 8px; }
   .reveal { opacity: 0; transform: translateY(40px); transition: .8s; }
   .reveal.show { opacity: 1; transform: none; }
-  @media (max-width: 900px) { .work { grid-template-columns: 1fr; } .side, #detail { position: static; } }
+  @media (max-width: 900px) { #authView { grid-template-columns: 1fr; } .left { padding: 36px 24px; } .work { grid-template-columns: 1fr; } .side, #detail { position: static; } }
+  @media (prefers-reduced-motion: reduce) { .orb, .hint { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
 
-<div id="authView" class="dark">
-  <div class="card">
-    <h2>🌀 Job Portal</h2>
-    <span id="authTitle" class="muted">Sign in to continue your career journey</span>
-    <input id="email" type="email" placeholder="Email address">
-    <input id="password" type="password" placeholder="Password (minimum 6 characters)">
-    <select id="roleSelect" hidden>
-      <option value="candidate">I am looking for a job</option>
-      <option value="recruiter">I am hiring</option>
-    </select>
-    <span id="authErr" style="color:#dc2626"></span>
-    <button class="primary" id="authBtn">Sign In</button>
-    <button id="toggleBtn">Create an account</button>
+<div id="authView">
+  <div class="left dark">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div style="position:relative">
+      <span class="brand logoBrand"></span>
+      <h1>Your next opportunity <span class="grad">starts here</span></h1>
+      <p style="color:#cbd5e1;max-width:420px">Discover roles that fit your skills, apply in seconds and track every step of your journey.</p>
+    </div>
+  </div>
+  <div class="right">
+    <form onsubmit="return false">
+      <h2 id="authHead" style="margin:0">Welcome back</h2>
+      <span id="authTitle" class="muted">Sign in to continue</span>
+      <input id="email" type="email" placeholder="Email address">
+      <input id="password" type="password" placeholder="Password (minimum 6 characters)">
+      <select id="roleSelect" hidden>
+        <option value="candidate">I am looking for a job</option>
+        <option value="recruiter">I am hiring</option>
+      </select>
+      <span id="authErr" style="color:#dc2626"></span>
+      <button class="primary" id="authBtn">Sign In</button>
+      <button id="toggleBtn">Create an account</button>
+    </form>
   </div>
 </div>
 
 <div id="portal" hidden>
-  <nav><span class="brand">🌀 Job Portal</span><a href="#work">Jobs</a><a href="#appsSec" id="appsLink"></a><button id="logoutBtn">Sign Out</button></nav>
+  <nav>
+    <span class="brand logoBrand"></span>
+    <a href="#work">Jobs</a><a href="#appsSec" id="appsLink"></a><a href="#team">Team</a>
+    <button id="logoutBtn">Sign Out</button>
+  </nav>
 
   <header class="hero dark">
-    <h1 id="heroTitle"></h1>
-    <p>Discover opportunities, apply with confidence and track your progress.</p>
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <h1><span id="heroTitle" class="grad"></span></h1>
+    <p>Explore verified-style listings, apply with your resume and follow your progress in real time.</p>
     <div class="bar">
       <input id="search" placeholder="Role, skill or company">
       <input id="place" placeholder="Location">
@@ -76,6 +115,7 @@
       <button data-q="">All</button><button data-q="developer">Development</button>
       <button data-q="support">Support</button><button data-q="marketing">Marketing</button>
     </div>
+    <div class="hint">Scroll down ⌄</div>
   </header>
 
   <section class="sec" id="postSec">
@@ -110,14 +150,19 @@
     <div id="apps"></div>
   </section>
 
-  <section class="how dark reveal">
-    <h2>How to Get Hired</h2>
+  <section class="band dark reveal">
+    <h2>How It Works</h2>
     <div class="grid">
       <div class="card">📝<h3>1. Prepare</h3>Keep your resume clear and current.</div>
       <div class="card">🔍<h3>2. Search</h3>Find roles that match your skills.</div>
       <div class="card">📨<h3>3. Apply</h3>Share your resume with the employer.</div>
       <div class="card">📊<h3>4. Track</h3>Follow your application status.</div>
     </div>
+  </section>
+
+  <section class="sec team reveal" id="team">
+    <h2>Meet the Team</h2>
+    <div class="grid" id="teamGrid"></div>
   </section>
 
   <section class="sec reveal">
@@ -127,21 +172,31 @@
     <details class="card"><summary>Is there an application fee?</summary><p>Genuine employers do not charge a fee. Never pay for a job offer.</p></details>
   </section>
 
-  <footer class="dark">🌀 Job Portal</footer>
+  <footer class="dark"><span class="brand logoBrand"></span><p>Your next opportunity starts here.</p></footer>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s || "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const BRAND = "Job Portal";
+const TEAM = [
+  { name: "Yasaswini Nandini Yarramreddy", role: "Co-Founder & Developer", email: "yarramreddyyashaswini99@gmail.com" },
+  { name: "Saipriya Thota", role: "Co-Founder & Developer", email: "saipriyathota30@gmail.com" }
+];
 const SAMPLES = [
   { id: -1, title: "Frontend Developer", company: "Sample Company", location: "Hyderabad", salary: "₹3-5 LPA", skills: "HTML, CSS, JavaScript", description: "Build and maintain web interfaces." },
   { id: -2, title: "Backend Developer", company: "Sample Company", location: "Bengaluru (Hybrid)", salary: "₹4-6 LPA", skills: "Node.js, Express, SQL", description: "Develop APIs and manage data." },
   { id: -3, title: "Support Associate", company: "Sample Company", location: "Remote", salary: "₹3 LPA", skills: "Communication, English", description: "Help customers with their queries." },
   { id: -4, title: "Marketing Intern", company: "Sample Company", location: "Chennai", salary: "₹10k/month", skills: "Marketing, Canva", description: "Support social media campaigns." }
 ];
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 let token = localStorage.getItem("token"), role = localStorage.getItem("role");
 let saved = JSON.parse(localStorage.getItem("saved") || "[]");
 let isRegister = false, postings = [], apps = [], selected = null, last = "";
+
+document.querySelectorAll(".logoBrand").forEach((b, i) => b.innerHTML =
+  `<svg viewBox="0 0 48 48"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M24 24c0-3 5-3 5 1 0 6-11 7-11-2 0-10 18-11 18 2 0 16-28 17-28-2C8 3 42 1 43 23" fill="none" stroke="url(#g${i})" stroke-width="5" stroke-linecap="round"/></svg>${BRAND}`);
+$("teamGrid").innerHTML = TEAM.map(t => `<div class="card"><div class="avatar">${t.name.split(" ").filter((_, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join("")}</div>
+  <b>${t.name}</b><p class="muted" style="margin:2px 0">${t.role}</p><a href="mailto:${t.email}">${t.email}</a></div>`).join("");
 
 async function api(path, method = "GET", body) {
   const res = await fetch(path, { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body && JSON.stringify(body) });
@@ -153,7 +208,7 @@ async function api(path, method = "GET", body) {
 
 function show() {
   const inside = token && role;
-  $("authView").style.display = inside ? "none" : "flex";
+  $("authView").style.display = inside ? "none" : "grid";
   $("portal").hidden = !inside;
   if (!inside) return;
   $("postSec").hidden = role !== "recruiter";
@@ -208,7 +263,7 @@ function render() {
       : role === "recruiter" ? `<button onclick="removeJob(${j.id})">Remove Listing</button>`
       : apps.some(a => a.posting_id === j.id) ? `<button disabled>✓ Applied</button>`
       : `<button class="primary" onclick="apply(${j.id})">Quick Apply</button>`;
-    $("detail").innerHTML = `<h2>${esc(j.title)}</h2><p>${esc(j.company)} · ${esc(j.location)} · ${esc(j.salary)}</p>
+    $("detail").innerHTML = `<h2 style="margin-top:0">${esc(j.title)}</h2><p>${esc(j.company)} · ${esc(j.location)} · ${esc(j.salary)}</p>
       ${action} <button onclick="save(${j.id})">${saved.includes(j.id) ? "★ Saved" : "☆ Save"}</button>
       <h4>Skills</h4>${chips(j)}<h4>About the role</h4><p style="white-space:pre-line">${esc(j.description)}</p>`;
   }
@@ -219,7 +274,7 @@ function render() {
   $("apps").innerHTML = apps.map(a => `<div class="card"><b>${esc(a.title)}</b> · ${esc(a.company)}<br>` + (hiring
     ? `${esc(a.email)} · <a href="${esc(a.resume)}" target="_blank" rel="noopener">View resume</a>
        <select onchange="setStatus(${a.id}, this)">${["Applied", "Viewed", "Shortlisted", "Rejected"].map(s => `<option ${s === a.status ? "selected" : ""}>${s}</option>`).join("")}</select>`
-    : `Status: <b>${esc(a.status)}</b>`) + `</div>`).join("") || `<p style="text-align:center">No applications yet.</p>`;
+    : `Status: <b>${esc(a.status)}</b>`) + `</div>`).join("") || `<p style="text-align:center" class="muted">No applications yet.</p>`;
 }
 
 function pick(id) { selected = id; render(); if (innerWidth < 900) $("detail").scrollIntoView(); }
@@ -252,7 +307,8 @@ $("toggleBtn").onclick = () => {
   $("roleSelect").hidden = !isRegister;
   $("authBtn").textContent = isRegister ? "Register" : "Sign In";
   $("toggleBtn").textContent = isRegister ? "I already have an account" : "Create an account";
-  $("authTitle").textContent = isRegister ? "Create your account" : "Sign in to continue your career journey";
+  $("authHead").textContent = isRegister ? "Create your account" : "Welcome back";
+  $("authTitle").textContent = isRegister ? "It only takes a minute" : "Sign in to continue";
   $("authErr").textContent = "";
 };
 $("authBtn").onclick = async () => {
