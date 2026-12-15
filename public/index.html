@@ -56,7 +56,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 1000px; margin: auto; }
   .band .card { background: #ffffff10; border-color: #ffffff22; box-shadow: none; color: #fff; }
   .avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--blue), var(--purple)); }
-  .team .card { text-align: center; }
+  .team .card { text-align: center; overflow-wrap: anywhere; }
   .team a { color: var(--purple); }
   details.card { cursor: pointer; }
   footer { text-align: center; padding: 36px 16px; color: #94a3b8; }
@@ -179,7 +179,8 @@
 const BRAND = "Job Portal";
 const TEAM = [
   { name: "Saipriya Thota", role: "Founder", email: "saipriyathota30@gmail.com" },
-  { name: "Yasaswini Nandini Yarramreddy", role: "Co-Founder & Developer", email: "yarramreddyyashaswini99@gmail.com" }
+  { name: "Yasaswini Nandini Yarramreddy", role: "Co-Founder & Developer", email: "yarramreddyyashaswini99@gmail.com" },
+  { name: "Thasleem Minnekallu Shaik", role: "Recruiter & Tester", email: "thasleem7786@gmail.com" }
 ];
 const SAMPLES = [
   { id: -1, title: "Frontend Developer", company: "Sample Company", location: "Hyderabad", salary: "₹3-5 LPA", skills: "HTML, CSS, JavaScript", description: "Build and maintain web interfaces." },
