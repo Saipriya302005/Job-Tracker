@@ -6,194 +6,197 @@
 <title>Job Portal</title>
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #1f2937; }
-  .dark { color: #fff; text-align: center; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
-  #authView { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-  #authView .card { width: 100%; max-width: 390px; padding: 28px; color: #1f2937; }
-  nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 8px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
-  .brand svg { width: 34px; height: 34px; vertical-align: middle; margin-right: 8px; }
-  .hero { padding: 90px 20px; }
-  .hero h1 { font-size: clamp(28px, 6vw, 50px); margin: 0; }
-  .sec { max-width: 960px; margin: auto; padding: 40px 20px; }
-  .sec h2 { text-align: center; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .card, details { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 14px #0001; padding: 18px; margin-bottom: 12px; }
-  input, select, textarea, button { font: inherit; font-size: 14px; padding: 11px; border-radius: 10px; margin: 4px 0; }
-  input, select, textarea { width: 100%; border: 1px solid #cbd5e1; background: #fff; }
-  button { background: #2563eb; color: #fff; border: 0; cursor: pointer; font-weight: 600; }
-  .gray { background: #475569; }
-  .del { background: #dc2626; }
-  .err { color: #dc2626; }
-  .pills { text-align: center; }
+  body { font: 14px 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  input, select, textarea, button { font: inherit; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+  button { cursor: pointer; font-weight: 600; }
+  .primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 10px; }
+  #authView { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
+  #authView .card { width: 100%; max-width: 380px; display: grid; gap: 10px; }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+  nav a { color: #475569; text-decoration: none; }
+  .brand { font-size: 17px; font-weight: 700; margin-right: auto; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1200px; margin: 16px auto; padding: 0 16px; }
+  .bar input { flex: 1; min-width: 200px; }
+  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 14px; max-width: 1200px; margin: auto; padding: 0 16px; align-items: start; }
+  .side, #detail { position: sticky; top: 70px; }
+  .side label { display: block; margin: 8px 0; }
+  .job { cursor: pointer; display: flex; gap: 12px; }
+  .job:hover, .job.on { border-color: #2563eb; }
+  .logo { flex: none; width: 40px; height: 40px; border-radius: 8px; background: #dbeafe; color: #1d4ed8; display: grid; place-items: center; font-weight: 700; }
+  .chip { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 2px 8px; margin: 4px 4px 0 0; font-size: 12px; }
+  .muted { color: #64748b; }
+  .sec { max-width: 1200px; margin: 30px auto; padding: 0 16px; }
+  #form { display: grid; gap: 8px; }
+  @media (max-width: 900px) { .work { grid-template-columns: 1fr; } .side, #detail { position: static; } }
 </style>
 </head>
 <body>
 
-<div id="authView" class="dark">
+<div id="authView">
   <div class="card">
-    <h2 class="brand"></h2>
-    <p id="authTitle">Sign in to continue your career journey</p>
+    <h2>🌀 Job Portal</h2>
+    <span id="authTitle" class="muted">Sign in to continue</span>
     <input id="email" type="email" placeholder="Email address">
     <input id="password" type="password" placeholder="Password (minimum 6 characters)">
-    <select id="roleSelect" style="display:none">
+    <select id="roleSelect" hidden>
       <option value="candidate">I am looking for a job</option>
       <option value="recruiter">I am hiring</option>
     </select>
-    <div class="err" id="authErr"></div>
-    <button id="authBtn">Sign In</button>
-    <button class="gray" id="toggleBtn">Create an account</button>
+    <span id="authErr" style="color:#dc2626"></span>
+    <button class="primary" id="authBtn">Sign In</button>
+    <button id="toggleBtn">Create an account</button>
   </div>
 </div>
 
-<div id="portal" style="display:none">
-  <nav><b class="brand"></b><button class="gray" id="logoutBtn">Sign Out</button></nav>
-
-  <header class="hero dark">
-    <h1 id="heroTitle"></h1>
-    <p id="heroText"></p>
-  </header>
+<div id="portal" hidden>
+  <nav><span class="brand">🌀 Job Portal</span><a href="#work">Jobs</a><a href="#appsSec" id="appsLink"></a><button id="logoutBtn">Sign Out</button></nav>
 
   <section class="sec" id="postSec">
-    <h2>Post a Job</h2>
-    <div class="card">
+    <div class="card" id="form">
+      <h3>Post a Job</h3>
       <input id="title" placeholder="Job title">
       <input id="company" placeholder="Company name">
-      <input id="location" placeholder="Location">
+      <input id="location" placeholder="Location (add Remote or Hybrid if applicable)">
       <input id="salary" placeholder="Salary range">
-      <input id="skills" placeholder="Required skills">
-      <textarea id="description" rows="4" placeholder="Job description"></textarea>
-      <button id="postBtn">Publish Job</button>
+      <input id="skills" placeholder="Skills, separated by commas">
+      <textarea id="description" rows="4" placeholder="Responsibilities and requirements"></textarea>
+      <button class="primary" id="postBtn">Publish Job</button>
     </div>
   </section>
 
-  <section class="sec">
-    <h2 id="jobsTitle"></h2>
-    <input id="search" placeholder="Search by title, skill or location">
-    <p class="pills">
-      <button data-q="">All</button> <button data-q="developer">Development</button>
-      <button data-q="excel">Office</button> <button data-q="communication">Support</button>
-      <button data-q="marketing">Marketing</button>
-    </p>
-    <div id="jobs" class="grid"></div>
-  </section>
+  <div class="bar">
+    <input id="search" placeholder="Role, skill or company">
+    <input id="place" placeholder="Location">
+  </div>
 
-  <section class="sec">
+  <div class="work" id="work">
+    <aside class="card side">
+      <b>Work mode</b>
+      <label><input type="checkbox" value="remote"> Remote</label>
+      <label><input type="checkbox" value="hybrid"> Hybrid</label>
+      <label><input type="checkbox" value="onsite"> On-site</label>
+      <b>Posted</b><br>
+      <select id="days"><option value="0">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option></select>
+      <label><input type="checkbox" id="savedOnly"> Saved jobs only</label>
+    </aside>
+    <div id="jobs"></div>
+    <div id="detail" class="card"></div>
+  </div>
+
+  <section class="sec" id="appsSec">
     <h2 id="appsTitle"></h2>
     <div id="apps"></div>
-  </section>
-
-  <section class="sec">
-    <h2>How to Get Hired</h2>
-    <div class="grid">
-      <div class="card">📝<h3>1. Prepare</h3>Keep your resume clear and up to date.</div>
-      <div class="card">🔍<h3>2. Search</h3>Find roles that match your skills.</div>
-      <div class="card">📨<h3>3. Apply</h3>Share your resume link with the employer.</div>
-      <div class="card">📊<h3>4. Track</h3>Follow the status of your application.</div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2>Frequently Asked Questions</h2>
-    <details><summary>Can freshers apply?</summary><p>Yes. Review the required skills and apply where you are a good fit.</p></details>
-    <details><summary>What should my resume include?</summary><p>Your contact details, education, skills and projects.</p></details>
-    <details><summary>Is there an application fee?</summary><p>Genuine employers do not charge a fee. Never pay anyone for a job offer.</p></details>
   </section>
 </div>
 
 <script>
-const BRAND = "Job Portal";
-const SAMPLES = [
-  { title: "Frontend Developer", company: "Sample Company", location: "Hyderabad", salary: "₹3-5 LPA", skills: "HTML, CSS, JavaScript", description: "Build web pages and user interfaces." },
-  { title: "Data Entry Operator", company: "Sample Company", location: "Chennai", salary: "₹2 LPA", skills: "Typing, Excel", description: "Maintain accurate records." },
-  { title: "Customer Support Associate", company: "Sample Company", location: "Remote", salary: "₹3 LPA", skills: "Communication, English", description: "Assist customers with their queries." },
-  { title: "Marketing Intern", company: "Sample Company", location: "Bengaluru", salary: "₹10k/month", skills: "Marketing, Canva", description: "Support social media campaigns." }
-];
 const $ = id => document.getElementById(id);
 const esc = s => String(s || "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-let token = localStorage.getItem("token");
-let role = localStorage.getItem("role");
-let isRegister = false, postings = [], applications = [];
-
-document.querySelectorAll(".brand").forEach(b => b.innerHTML =
-  `<svg viewBox="0 0 48 48"><path d="M24 24c0-3 5-3 5 1 0 6-11 7-11-2 0-10 18-11 18 2 0 16-28 17-28-2C8 3 42 1 43 23" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/></svg>${BRAND}`);
-document.title = BRAND;
+const SAMPLES = [
+  { id: -1, title: "Frontend Developer", company: "Sample Company", location: "Hyderabad", salary: "₹3-5 LPA", skills: "HTML, CSS, JavaScript", description: "Build and maintain web interfaces." },
+  { id: -2, title: "Backend Developer", company: "Sample Company", location: "Bengaluru (Hybrid)", salary: "₹4-6 LPA", skills: "Node.js, Express, SQL", description: "Develop APIs and manage data." },
+  { id: -3, title: "Support Associate", company: "Sample Company", location: "Remote", salary: "₹3 LPA", skills: "Communication, English", description: "Help customers with their queries." }
+];
+let token = localStorage.getItem("token"), role = localStorage.getItem("role");
+let saved = JSON.parse(localStorage.getItem("saved") || "[]");
+let isRegister = false, postings = [], apps = [], selected = null, last = "";
 
 async function api(path, method = "GET", body) {
-  const res = await fetch(path, {
-    method,
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-    body: body ? JSON.stringify(body) : undefined
-  });
+  const res = await fetch(path, { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body && JSON.stringify(body) });
   const data = await res.json();
-  if (res.status === 401) { logout(); return null; }
-  if (!res.ok) { alert(data.error); return null; }
+  if (res.status === 401) return logout();
+  if (!res.ok) return alert(data.error);
   return data;
 }
 
 function show() {
   const inside = token && role;
   $("authView").style.display = inside ? "none" : "flex";
-  $("portal").style.display = inside ? "block" : "none";
+  $("portal").hidden = !inside;
   if (!inside) return;
-  const hiring = role === "recruiter";
-  $("postSec").style.display = hiring ? "block" : "none";
-  $("heroTitle").textContent = hiring ? "Hire the right talent" : "Find your next opportunity";
-  $("heroText").textContent = hiring ? "Publish openings and manage applicants in one place." : "Explore openings, apply with your resume and track your progress.";
-  $("jobsTitle").textContent = hiring ? "Your Job Listings" : "Open Positions";
-  $("appsTitle").textContent = hiring ? "Applicants" : "My Applications";
+  $("postSec").hidden = role !== "recruiter";
+  last = "";
   load();
 }
 
 async function load() {
+  if (!token || document.activeElement.closest("#apps")) return;
   const p = await api("/api/postings");
-  const a = await api("/api/applications");
-  if (!p || !a) return;
+  const a = p && await api("/api/applications");
+  if (!a) return;
+  const now = JSON.stringify([p, a]);
+  if (now === last) return;
+  last = now;
   postings = role === "recruiter" ? p.filter(j => j.mine) : p;
-  applications = a;
-  showJobs();
-  showApps();
+  apps = a;
+  render();
 }
 
-function showJobs() {
-  const q = $("search").value.toLowerCase();
-  const list = !postings.length && role !== "recruiter" ? SAMPLES : postings;
-  const found = list.filter(j => `${j.title} ${j.skills} ${j.location}`.toLowerCase().includes(q));
-  $("jobs").innerHTML = found.map(j => {
-    const action = !j.id ? `<small>Sample listing, not a real opening</small>`
-      : role === "recruiter" ? `<button class="del" onclick="removeJob(${j.id})">Remove Listing</button>`
-      : applications.some(a => a.posting_id === j.id) ? `<b>✓ Application submitted</b>`
-      : `<button onclick="apply(${j.id})">Apply Now</button>`;
-    return `<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.company)} · ${esc(j.location)} · ${esc(j.salary)}</p>
-      <p><b>Skills:</b> ${esc(j.skills)}</p><p>${esc(j.description)}</p>${action}</div>`;
-  }).join("") || `<p>No openings to show yet.</p>`;
+const list = () => postings.length || role === "recruiter" ? postings : SAMPLES;
+const chips = j => String(j.skills || "").split(",").filter(Boolean).map(s => `<span class="chip">${esc(s.trim())}</span>`).join("");
+const age = j => {
+  if (!j.created_at) return "Sample listing";
+  const h = Math.floor((Date.now() - new Date(j.created_at)) / 36e5);
+  return h < 1 ? "Just posted" : h < 24 ? `Posted ${h}h ago` : `Posted ${Math.floor(h / 24)}d ago`;
+};
+
+function render() {
+  const q = $("search").value.toLowerCase(), place = $("place").value.toLowerCase(), days = +$("days").value;
+  const modes = [...document.querySelectorAll(".side input[value]:checked")].map(c => c.value);
+  const found = list().filter(j => {
+    const loc = j.location.toLowerCase();
+    const mode = loc.includes("remote") ? "remote" : loc.includes("hybrid") ? "hybrid" : "onsite";
+    return `${j.title} ${j.skills} ${j.company}`.toLowerCase().includes(q) && loc.includes(place)
+      && (!modes.length || modes.includes(mode))
+      && (!days || !j.created_at || Date.now() - new Date(j.created_at) < days * 864e5)
+      && (!$("savedOnly").checked || saved.includes(j.id));
+  });
+  if (!found.some(j => j.id === selected)) selected = found[0]?.id;
+  $("jobs").innerHTML = found.map(j => `<div class="card job ${j.id === selected ? "on" : ""}" onclick="pick(${j.id})">
+      <div class="logo">${esc(j.company[0])}</div>
+      <div><b>${esc(j.title)}</b><br>${esc(j.company)} · ${esc(j.location)}<br>${esc(j.salary)}<br>${chips(j)}<br><small class="muted">${age(j)}</small></div>
+    </div>`).join("") || `<div class="card">No matching jobs. Try changing the filters.</div>`;
+
+  const j = found.find(x => x.id === selected);
+  $("detail").hidden = !j;
+  if (j) {
+    const action = j.id < 0 ? `<p class="muted">This is a sample listing. Applications are not accepted.</p>`
+      : role === "recruiter" ? `<button onclick="removeJob(${j.id})">Remove Listing</button>`
+      : apps.some(a => a.posting_id === j.id) ? `<button disabled>✓ Applied</button>`
+      : `<button class="primary" onclick="apply(${j.id})">Quick Apply</button>`;
+    $("detail").innerHTML = `<h2>${esc(j.title)}</h2><p>${esc(j.company)} · ${esc(j.location)} · ${esc(j.salary)}</p>
+      ${action} <button onclick="save(${j.id})">${saved.includes(j.id) ? "★ Saved" : "☆ Save"}</button>
+      <h4>Skills</h4>${chips(j)}<h4>About the role</h4><p style="white-space:pre-line">${esc(j.description)}</p>`;
+  }
+
+  const hiring = role === "recruiter";
+  $("appsTitle").textContent = hiring ? "Applicants" : "My Applications";
+  $("appsLink").textContent = `${hiring ? "Applicants" : "Applied"} (${apps.length})`;
+  $("apps").innerHTML = apps.map(a => `<div class="card"><b>${esc(a.title)}</b> · ${esc(a.company)}<br>` + (hiring
+    ? `${esc(a.email)} · <a href="${esc(a.resume)}" target="_blank" rel="noopener">View resume</a>
+       <select onchange="setStatus(${a.id}, this)">${["Applied", "Viewed", "Shortlisted", "Rejected"].map(s => `<option ${s === a.status ? "selected" : ""}>${s}</option>`).join("")}</select>`
+    : `Status: <b>${esc(a.status)}</b>`) + `</div>`).join("") || "<p>No applications yet.</p>";
 }
 
-function showApps() {
-  $("apps").innerHTML = applications.map(a => {
-    const detail = role === "recruiter"
-      ? `<p>${esc(a.email)} · <a href="${esc(a.resume)}" target="_blank" rel="noopener">View resume</a></p>
-         <select onchange="setStatus(${a.id}, this.value)">${["Applied", "Viewed", "Shortlisted", "Rejected"]
-           .map(s => `<option ${s === a.status ? "selected" : ""}>${s}</option>`).join("")}</select>`
-      : `<p>Status: <b>${esc(a.status)}</b></p>`;
-    return `<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.company)}</p>${detail}</div>`;
-  }).join("") || `<p style="text-align:center">No applications yet.</p>`;
+function pick(id) { selected = id; render(); if (innerWidth < 900) $("detail").scrollIntoView(); }
+function save(id) {
+  saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
+  localStorage.setItem("saved", JSON.stringify(saved));
+  render();
 }
-
 async function apply(id) {
-  const resume = prompt("Paste your resume link (for example, a Google Drive link):");
+  const resume = prompt("Paste your resume link (for example, Google Drive):");
   if (resume && await api(`/api/postings/${id}/apply`, "POST", { resume })) load();
 }
-
 async function removeJob(id) {
-  if (confirm("Remove this listing and its applications?") && await api("/api/postings/" + id, "DELETE")) load();
+  if (confirm("Remove this listing?") && await api("/api/postings/" + id, "DELETE")) load();
 }
-
-async function setStatus(id, status) {
-  await api("/api/applications/" + id, "PUT", { status });
+async function setStatus(id, el) {
+  el.blur();
+  await api("/api/applications/" + id, "PUT", { status: el.value });
   load();
 }
-
 function logout() {
   token = role = null;
   localStorage.removeItem("token");
@@ -203,41 +206,36 @@ function logout() {
 
 $("toggleBtn").onclick = () => {
   isRegister = !isRegister;
-  $("roleSelect").style.display = isRegister ? "block" : "none";
+  $("roleSelect").hidden = !isRegister;
   $("authBtn").textContent = isRegister ? "Register" : "Sign In";
   $("toggleBtn").textContent = isRegister ? "I already have an account" : "Create an account";
-  $("authTitle").textContent = isRegister ? "Create your account" : "Sign in to continue your career journey";
+  $("authTitle").textContent = isRegister ? "Create your account" : "Sign in to continue";
   $("authErr").textContent = "";
 };
-
 $("authBtn").onclick = async () => {
   const res = await fetch(isRegister ? "/api/register" : "/api/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: $("email").value, password: $("password").value, role: $("roleSelect").value })
   });
   const data = await res.json();
   if (!data.token) return $("authErr").textContent = data.error || "Something went wrong";
-  token = data.token;
-  role = data.role;
+  ({ token, role } = data);
   localStorage.setItem("token", token);
   localStorage.setItem("role", role);
   $("password").value = $("authErr").textContent = "";
   show();
 };
-
 $("postBtn").onclick = async () => {
   const ids = ["title", "company", "location", "salary", "skills", "description"];
-  const job = Object.fromEntries(ids.map(i => [i, $(i).value.trim()]));
-  if (await api("/api/postings", "POST", job)) {
+  if (await api("/api/postings", "POST", Object.fromEntries(ids.map(i => [i, $(i).value.trim()])))) {
     ids.forEach(i => $(i).value = "");
     load();
   }
 };
-
-document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("search").value = b.dataset.q; showJobs(); });
 $("logoutBtn").onclick = logout;
-$("search").oninput = showJobs;
+["search", "place"].forEach(i => $(i).oninput = render);
+document.querySelectorAll(".side input, .side select").forEach(c => c.onchange = render);
+setInterval(load, 10000); // prathi 10 seconds ki live update
 show();
 </script>
 </body>
