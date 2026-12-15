@@ -10,6 +10,7 @@
   body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #1f2937; }
   #authView { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
   #authView .card { width: 100%; max-width: 380px; padding: 28px; text-align: center; }
+  .brand svg { width: 36px; height: 36px; vertical-align: middle; margin-right: 8px; }
   nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
   .hero { padding: 90px 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
   .hero h1 { font-size: clamp(30px, 6vw, 54px); margin: 0; }
@@ -45,7 +46,7 @@
 
 <div id="authView">
   <div class="card">
-    <h2>💼 Job Portal</h2>
+    <h2 class="brand"></h2>
     <h3 id="authTitle">Login</h3>
     <input id="email" type="email" placeholder="Email">
     <input id="password" type="password" placeholder="Password (min 6 chars)">
@@ -57,7 +58,7 @@
 
 <div id="portal" style="display:none">
   <nav>
-    <b>💼 Job Portal</b>
+    <b class="brand"></b>
     <div><a href="#jobs">Jobs</a> &nbsp; <a href="#mine">My Applications</a> &nbsp; <button class="gray" onclick="logout()">Logout</button></div>
   </nav>
 
@@ -126,6 +127,16 @@
 </div>
 
 <script>
+const BRAND = "Job Portal"; // mee brand name ikkada raayandi
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient></defs>
+  <path d="M24 24c0-3 5-3 5 1 0 6-11 7-11-2 0-10 18-11 18 2 0 16-28 17-28-2C8 3 42 1 43 23" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+document.querySelectorAll(".brand").forEach((b, i) => b.innerHTML = LOGO.replaceAll('"sw"', `"sw${i}"`).replace('stroke="#2563eb"', `stroke="url(#sw${i})"`) + BRAND);
+document.title = BRAND;
+
 // Demo jobs (sample data, real openings kaavu)
 const JOBS = [
   { role: "Frontend Developer", company: "Demo Tech", place: "Hyderabad", pay: "₹3-5 LPA", level: "Fresher", skills: "HTML, CSS, JavaScript, React", cat: "IT" },
