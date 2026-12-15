@@ -3,37 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Tracker</title>
+<title>Job Portal</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 24px; min-height: 100vh; color: #1f2937;
-         background: radial-gradient(circle at 70% 0%, #1e40af, #0a1230 65%) fixed; }
-  .box { max-width: 760px; margin: auto; }
-  h1 { text-align: center; color: #fff; font-size: 40px; margin-bottom: 16px; }
-  .card, .stat { background: #fffffff2; border: 1px solid #38bdf855; border-radius: 16px; box-shadow: 0 10px 30px #0004; }
-  .card { padding: 18px; margin-bottom: 14px; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #1f2937; }
+  #authView { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
+  #authView .card { width: 100%; max-width: 380px; padding: 28px; text-align: center; }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 20px; background: #fff; box-shadow: 0 1px 6px #0002; }
+  .hero { padding: 90px 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, #2563eb, #0a1230 75%); }
+  .hero h1 { font-size: clamp(30px, 6vw, 54px); margin: 0; }
+  .find { display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; margin: 24px auto 0; }
+  .find input { flex: 1; min-width: 200px; width: auto; }
+  .sec { max-width: 960px; margin: auto; padding: 50px 20px; }
+  .sec h2 { text-align: center; font-size: 30px; }
+  .card, .stat, details { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 14px #0001; }
+  .card { padding: 18px; margin-bottom: 12px; }
   input, select, button { padding: 11px; font-size: 14px; border-radius: 10px; margin: 4px 0; }
-  input, select { border: 1px solid #d1d5db; background: #fff; }
+  input, select { border: 1px solid #cbd5e1; background: #fff; }
   input { width: 100%; }
-  input:focus, select:focus { outline: 3px solid #38bdf8; }
-  button { background: linear-gradient(90deg, #2563eb, #0ea5e9); color: #fff; border: 0; border-radius: 24px; padding: 11px 20px; cursor: pointer; font-weight: 600; }
-  button:hover { filter: brightness(1.15); }
+  button { background: #2563eb; color: #fff; border: 0; cursor: pointer; font-weight: 600; }
+  button:disabled { background: #16a34a; }
+  .gray { background: #475569; }
   .del { background: #dc2626; margin-left: 6px; }
-  .gray { background: #334155; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 14px; }
-  .stat { padding: 14px; text-align: center; border-top: 5px solid #38bdf8; }
-  .stat b { display: block; font-size: 28px; }
+  .err { color: #dc2626; }
+  .pills { text-align: center; }
+  .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; }
+  .item { cursor: pointer; }
+  .item:hover { border-color: #2563eb; }
+  #detail { position: sticky; top: 70px; align-self: start; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 14px; }
+  .stat { padding: 12px; text-align: center; }
+  .stat b { display: block; font-size: 24px; }
   .job { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .row { display: flex; gap: 8px; margin-bottom: 10px; }
-  .err { color: #dc2626; font-size: 14px; }
-  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 30px; } }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  details { padding: 14px; margin-bottom: 8px; }
+  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } #detail { position: static; } .stats { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>Job Tracker</h1>
 
-  <div id="authView" class="card">
+<div id="authView">
+  <div class="card">
+    <h2>💼 Job Portal</h2>
     <h3 id="authTitle">Login</h3>
     <input id="email" type="email" placeholder="Email">
     <input id="password" type="password" placeholder="Password (min 6 chars)">
@@ -41,9 +53,36 @@
     <button onclick="submitAuth()" id="authBtn">Login</button>
     <button class="gray" onclick="toggleAuth()" id="toggleBtn">New user? Register</button>
   </div>
+</div>
 
-  <div id="appView" style="display:none">
-    <div style="text-align:right"><button class="gray" onclick="logout()">Logout</button></div>
+<div id="portal" style="display:none">
+  <nav>
+    <b>💼 Job Portal</b>
+    <div><a href="#jobs">Jobs</a> &nbsp; <a href="#mine">My Applications</a> &nbsp; <button class="gray" onclick="logout()">Logout</button></div>
+  </nav>
+
+  <header class="hero">
+    <h1>Find your first job</h1>
+    <p>Search roles, check requirements, track applications.</p>
+    <div class="find">
+      <input id="qRole" placeholder="Job title or skill">
+      <input id="qPlace" placeholder="Location">
+      <button id="findBtn">Find Jobs</button>
+    </div>
+  </header>
+
+  <section class="sec" id="jobs">
+    <h2>Latest jobs (demo)</h2>
+    <p class="pills">
+      <button data-cat="All">All</button> <button data-cat="IT">IT</button>
+      <button data-cat="Office">Office</button> <button data-cat="Support">Support</button>
+      <button data-cat="Marketing">Marketing</button>
+    </p>
+    <div class="split"><div id="cards"></div><div id="detail" class="card"></div></div>
+  </section>
+
+  <section class="sec" id="mine">
+    <h2>My Applications</h2>
     <div class="stats">
       <div class="stat"><b id="sApplied">0</b>Applied</div>
       <div class="stat"><b id="sInterview">0</b>Interview</div>
@@ -60,27 +99,52 @@
       </select>
       <button onclick="addJob()">Add Job</button>
     </div>
-    <div class="row">
-      <input id="search" placeholder="Search company or role..." oninput="loadJobs()">
-      <select id="filter" onchange="loadJobs()" style="width:140px">
-        <option value="">All</option><option>Applied</option>
-        <option>Interview</option><option>Offer</option><option>Rejected</option>
-      </select>
-    </div>
+    <input id="search" placeholder="Search my applications..." oninput="loadJobs()">
+    <select id="filter" onchange="loadJobs()">
+      <option value="">All</option><option>Applied</option>
+      <option>Interview</option><option>Offer</option><option>Rejected</option>
+    </select>
     <div id="list"></div>
-  </div>
+  </section>
+
+  <section class="sec">
+    <h2>How to get hired</h2>
+    <div class="tiles">
+      <div class="card">📝<h3>1. Profile</h3>Mee skills list cheyandi.</div>
+      <div class="card">🔍<h3>2. Search</h3>Thagga role chudandi.</div>
+      <div class="card">📄<h3>3. Prepare</h3>Resume ready cheyandi.</div>
+      <div class="card">📊<h3>4. Track</h3>Status update cheyandi.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Mee doubts</h2>
+    <details><summary>Fresher ni, apply cheyocha?</summary><p>Avunu. “Fresher” leda “Intern” jobs chudandi.</p></details>
+    <details><summary>Resume lo em undali?</summary><p>Contact, education, skills, projects.</p></details>
+    <details><summary>Job kosam money adigithe?</summary><p>Ivvakandi. Nijamaina companies apply cheyadaniki fee adagavu.</p></details>
+  </section>
 </div>
 
 <script>
+// Demo jobs (sample data, real openings kaavu)
+const JOBS = [
+  { role: "Frontend Developer", company: "Demo Tech", place: "Hyderabad", pay: "₹3-5 LPA", level: "Fresher", skills: "HTML, CSS, JavaScript, React", cat: "IT" },
+  { role: "Backend Developer", company: "Sample Soft", place: "Bengaluru", pay: "₹4-6 LPA", level: "0-2 years", skills: "Node.js, Express, SQL", cat: "IT" },
+  { role: "Data Entry Operator", company: "Example Services", place: "Chennai", pay: "₹1.8-2.4 LPA", level: "Fresher", skills: "Typing, MS Excel", cat: "Office" },
+  { role: "Customer Support", company: "Demo Connect", place: "Remote", pay: "₹2.5-3.5 LPA", level: "Fresher", skills: "Communication, English", cat: "Support" },
+  { role: "Digital Marketing Intern", company: "Sample Media", place: "Vijayawada", pay: "₹10k/month", level: "Intern", skills: "Social media, Canva", cat: "Marketing" }
+];
 const STATUSES = ["Applied", "Interview", "Offer", "Rejected"];
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem("token");
 let isRegister = false;
+let category = "All";
 
 function show() {
-  $("authView").style.display = token ? "none" : "block";
-  $("appView").style.display = token ? "block" : "none";
-  if (token) { loadJobs(); loadStats(); }
+  $("authView").style.display = token ? "none" : "flex";
+  $("portal").style.display = token ? "block" : "none";
+  window.scrollTo(0, 0);
+  if (token) { loadJobs(); loadStats(); showJobs(); }
 }
 
 function toggleAuth() {
@@ -111,6 +175,8 @@ async function submitAuth() {
   if (data.token) {
     token = data.token;
     localStorage.setItem("token", token);
+    $("password").value = "";
+    $("authErr").textContent = "";
     show();
   } else {
     $("authErr").textContent = data.error || "Something went wrong";
@@ -132,7 +198,6 @@ async function loadJobs() {
   jobs.forEach(j => {
     const div = document.createElement("div");
     div.className = "card job";
-
     const info = document.createElement("div");
     const b = document.createElement("b");
     b.textContent = j.company;
@@ -173,8 +238,42 @@ async function addJob() {
   loadJobs(); loadStats();
 }
 
+function showDetail(j) {
+  $("detail").innerHTML = `<h3>${j.role}</h3><p>${j.company} · ${j.place}</p>
+    <p><b>${j.pay}</b> · ${j.level}</p><p><b>Requirements:</b> ${j.skills}</p>
+    <button id="applyBtn">Save as applied</button>
+    <p><small>Demo job: company ki application velladu, mee tracker lo matrame save avtundi.</small></p>`;
+  $("applyBtn").onclick = async () => {
+    const saved = await api("/api/jobs", "POST", { company: j.company, role: j.role, status: "Applied" });
+    if (!saved) return;
+    $("applyBtn").textContent = "Saved ✓";
+    $("applyBtn").disabled = true;
+    loadJobs(); loadStats();
+  };
+}
+
+function showJobs() {
+  const q = $("qRole").value.toLowerCase();
+  const p = $("qPlace").value.toLowerCase();
+  const found = JOBS.filter(j => (category === "All" || j.cat === category) &&
+    (j.role + " " + j.skills).toLowerCase().includes(q) && j.place.toLowerCase().includes(p));
+  $("cards").innerHTML = "";
+  $("detail").innerHTML = "";
+  if (!found.length) return $("cards").textContent = "No jobs found. Try another search.";
+  found.forEach(j => {
+    const d = document.createElement("div");
+    d.className = "card item";
+    d.innerHTML = `<b>${j.role}</b><br>${j.company}<br>📍 ${j.place} · ${j.pay}`;
+    d.onclick = () => { showDetail(j); $("detail").scrollIntoView({ block: "nearest" }); };
+    $("cards").append(d);
+  });
+  showDetail(found[0]);
+}
+
+$("findBtn").onclick = () => { showJobs(); $("jobs").scrollIntoView(); };
+document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { category = b.dataset.cat; showJobs(); });
+
 show();
 </script>
-<script src="landing.js"></script>
 </body>
 </html>
