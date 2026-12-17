@@ -1,0 +1,8 @@
+footer.foot { text-align: left; padding: 60px 24px 24px; }
+.foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 28px; max-width: 1100px; margin: auto; }
+.foot h4 { margin: 0 0 14px; font-size: 16px; color: #fff; }
+.foot a { display: block; color: #94a3b8; text-decoration: none; margin: 9px 0; cursor: pointer; }
+.foot a:hover { color: #fff; }
+.foot p { margin: 12px 0 0; color: #94a3b8; max-width: 260px; }
+.foot .legal { max-width: 1100px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid #ffffff22; font-size: 13px; color: #64748b; }
+@media (max-width: 800px) { .foot .cols { grid-template-columns: 1fr 1fr; } }
