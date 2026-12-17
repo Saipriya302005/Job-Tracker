@@ -3,63 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Portal | Your next opportunity starts here</title>
+<title>TYP Careers | Take your place in the world of work</title>
 <style>
   :root { --blue: #2563eb; --purple: #7c3aed; --navy: #0b1020; --line: #e2e8f0; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font: 15px/1.5 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-  input, select, textarea, button { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #0f172a; }
+  body { font: 15px/1.55 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  input, select, textarea, button { font: inherit; padding: 11px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: #0f172a; }
   button { cursor: pointer; font-weight: 600; transition: .2s; }
   button:hover { transform: translateY(-1px); }
-  .primary { background: linear-gradient(90deg, var(--blue), var(--purple)); border: 0; color: #fff; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 12px; box-shadow: 0 6px 20px #0f172a0d; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
-  .brand svg { width: 32px; height: 32px; }
+  .primary { background: linear-gradient(90deg, var(--blue), var(--purple)); border: 0; color: #fff; box-shadow: 0 8px 20px #7c3aed44; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 12px; box-shadow: 0 8px 24px #0f172a0d; }
+  .brand { display: inline-flex; align-items: center; font-weight: 700; font-size: 19px; }
+  .mark { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; margin-right: 9px; background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .5px; }
   .grad { background: linear-gradient(90deg, #60a5fa, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .dark { background: var(--navy); color: #fff; }
+  .muted { color: #64748b; }
 
   #authView { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
   .left { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 60px; }
-  .left h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.15; margin: 20px 0 10px; }
+  .left h1 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.1; margin: 22px 0 12px; }
   .right { display: flex; align-items: center; justify-content: center; padding: 24px; background: #fff; }
   .right form { width: 100%; max-width: 360px; display: grid; gap: 10px; }
   .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: float 9s ease-in-out infinite alternate; }
-  .o1 { width: 380px; height: 380px; background: var(--blue); top: -80px; left: -60px; }
-  .o2 { width: 340px; height: 340px; background: var(--purple); bottom: -80px; right: -40px; animation-delay: -4s; }
+  .o1 { width: 400px; height: 400px; background: var(--blue); top: -90px; left: -60px; }
+  .o2 { width: 360px; height: 360px; background: var(--purple); bottom: -90px; right: -40px; animation-delay: -4s; }
   @keyframes float { to { transform: translate(40px, 30px) scale(1.1); } }
 
-  nav { position: sticky; top: 0; z-index: 9; display: flex; gap: 18px; align-items: center; padding: 10px 24px; background: #ffffffee; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav { position: sticky; top: 0; z-index: 9; display: flex; gap: 20px; align-items: center; padding: 10px 24px; background: #ffffffee; backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   nav a { color: #475569; text-decoration: none; font-weight: 500; }
   nav .brand { margin-right: auto; }
-  .hero { position: relative; overflow: hidden; min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 16px; }
+  .hero { position: relative; overflow: hidden; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50px 16px; }
   .hero > * { position: relative; }
-  .hero h1 { font-size: clamp(34px, 6.5vw, 72px); line-height: 1.1; margin: 0 0 14px; }
-  .hero p { color: #cbd5e1; max-width: 560px; }
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 720px; margin: 26px 0 14px; padding: 8px; border-radius: 16px; background: #ffffff1a; border: 1px solid #ffffff33; }
+  .hero h1 { font-size: clamp(38px, 7.5vw, 86px); line-height: 1.05; letter-spacing: -1px; margin: 0 0 16px; max-width: 900px; }
+  .hero p { color: #cbd5e1; max-width: 560px; font-size: 17px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 740px; margin: 28px 0 14px; padding: 8px; border-radius: 20px; background: #ffffff1a; border: 1px solid #ffffff33; backdrop-filter: blur(6px); }
   .bar input { flex: 1; min-width: 180px; border: 0; }
-  .pills button { border-radius: 20px; margin: 4px; background: #ffffff1a; border: 1px solid #ffffff33; color: #fff; }
-  .hint { margin-top: 30px; color: #94a3b8; animation: bob 1.6s infinite; }
+  .pills button { border-radius: 22px; margin: 4px; background: #ffffff1a; border: 1px solid #ffffff33; color: #fff; }
+  .hint { margin-top: 34px; cursor: pointer; color: #fff; font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; animation: bob 1.6s infinite; }
   @keyframes bob { 50% { transform: translateY(8px); } }
 
-  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 16px; max-width: 1200px; margin: 40px auto; padding: 0 16px; align-items: start; scroll-margin-top: 70px; }
+  .work { display: grid; grid-template-columns: 220px 1fr 1.3fr; gap: 16px; max-width: 1200px; margin: 50px auto; padding: 0 16px; align-items: start; scroll-margin-top: 70px; }
   .side, #detail { position: sticky; top: 72px; }
   .side label { display: block; margin: 8px 0; }
   .job { cursor: pointer; display: flex; gap: 12px; transition: .2s; }
-  .job:hover, .job.on { border-color: var(--purple); transform: translateY(-2px); }
-  .logo { flex: none; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #dbeafe, #ede9fe); color: var(--purple); display: grid; place-items: center; font-weight: 700; }
-  .chip { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 2px 8px; margin: 4px 4px 0 0; font-size: 12px; }
-  .muted { color: #64748b; }
-  .sec { max-width: 1000px; margin: 40px auto; padding: 0 16px; scroll-margin-top: 70px; }
-  .sec h2, .band h2 { text-align: center; font-size: 30px; margin-bottom: 24px; }
-  .band { padding: 80px 16px; border-radius: 50% 50% 0 0 / 50px 50px 0 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 1000px; margin: auto; }
+  .job:hover, .job.on { border-color: var(--purple); transform: translateY(-3px); }
+  .logo { flex: none; width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, #dbeafe, #ede9fe); color: var(--purple); display: grid; place-items: center; font-weight: 700; }
+  .chip { display: inline-block; background: #f1f5f9; border-radius: 7px; padding: 2px 9px; margin: 4px 4px 0 0; font-size: 12px; }
+  .sec { max-width: 1000px; margin: 50px auto; padding: 0 16px; scroll-margin-top: 70px; }
+  .sec h2, .band h2 { text-align: center; font-size: clamp(26px, 4vw, 38px); margin: 0 0 8px; }
+  .sub { text-align: center; color: #64748b; margin: 0 0 28px; }
+  .band { padding: 90px 16px; border-radius: 50% 50% 0 0 / 60px 60px 0 0; }
+  .band .sub { color: #94a3b8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1000px; margin: auto; }
   .band .card { background: #ffffff10; border-color: #ffffff22; box-shadow: none; color: #fff; }
-  .avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--blue), var(--purple)); }
+  .emoji { font-size: 30px; }
+  .avatar { width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--blue), var(--purple)); }
   .team .card { text-align: center; overflow-wrap: anywhere; }
   .team a { color: var(--purple); }
   details.card { cursor: pointer; }
-  footer { text-align: center; padding: 36px 16px; color: #94a3b8; }
+  footer { text-align: center; padding: 40px 16px; color: #94a3b8; }
   #form { display: grid; gap: 8px; }
   .reveal { opacity: 0; transform: translateY(40px); transition: .8s; }
   .reveal.show { opacity: 1; transform: none; }
@@ -74,8 +77,8 @@
     <div class="orb o1"></div><div class="orb o2"></div>
     <div style="position:relative">
       <span class="brand logoBrand"></span>
-      <h1>Your next opportunity <span class="grad">starts here</span></h1>
-      <p style="color:#cbd5e1;max-width:420px">Discover roles that fit your skills, apply in seconds and track every step of your journey.</p>
+      <h1>Take your place in the <span class="grad">world of work</span></h1>
+      <p style="color:#cbd5e1;max-width:440px">Discover roles that fit your skills, apply in seconds and track every step of your journey.</p>
     </div>
   </div>
   <div class="right">
@@ -104,8 +107,8 @@
 
   <header class="hero dark">
     <div class="orb o1"></div><div class="orb o2"></div>
-    <h1><span id="heroTitle" class="grad"></span></h1>
-    <p>Explore verified-style listings, apply with your resume and follow your progress in real time.</p>
+    <h1 id="heroTitle" class="grad"></h1>
+    <p>Explore openings, apply with your resume and follow every application in real time.</p>
     <div class="bar">
       <input id="search" placeholder="Role, skill or company">
       <input id="place" placeholder="Location">
@@ -115,7 +118,7 @@
       <button data-q="">All</button><button data-q="developer">Development</button>
       <button data-q="support">Support</button><button data-q="marketing">Marketing</button>
     </div>
-    <div class="hint">Scroll down ⌄</div>
+    <div class="hint" onclick="document.getElementById('work').scrollIntoView()">Scroll down <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg></div>
   </header>
 
   <section class="sec" id="postSec">
@@ -147,36 +150,50 @@
 
   <section class="sec" id="appsSec">
     <h2 id="appsTitle"></h2>
+    <p class="sub">Status updates appear here automatically.</p>
     <div id="apps"></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>Why TYP Careers</h2>
+    <p class="sub">Built for first-time job seekers and growing teams.</p>
+    <div class="grid">
+      <div class="card"><div class="emoji">⚡</div><h3>Live updates</h3>New jobs and status changes show up within seconds.</div>
+      <div class="card"><div class="emoji">🎯</div><h3>Focused search</h3>Filter by skills, location and work mode.</div>
+      <div class="card"><div class="emoji">🤝</div><h3>Simple hiring</h3>Recruiters publish roles and manage applicants in one place.</div>
+    </div>
   </section>
 
   <section class="band dark reveal">
     <h2>How It Works</h2>
+    <p class="sub">Four simple steps</p>
     <div class="grid">
-      <div class="card">📝<h3>1. Prepare</h3>Keep your resume clear and current.</div>
-      <div class="card">🔍<h3>2. Search</h3>Find roles that match your skills.</div>
-      <div class="card">📨<h3>3. Apply</h3>Share your resume with the employer.</div>
-      <div class="card">📊<h3>4. Track</h3>Follow your application status.</div>
+      <div class="card"><div class="emoji">📝</div><h3>1. Prepare</h3>Keep your resume clear and current.</div>
+      <div class="card"><div class="emoji">🔍</div><h3>2. Search</h3>Find roles that match your skills.</div>
+      <div class="card"><div class="emoji">📨</div><h3>3. Apply</h3>Share your resume with the employer.</div>
+      <div class="card"><div class="emoji">📊</div><h3>4. Track</h3>Follow your application status.</div>
     </div>
   </section>
 
   <section class="sec team reveal" id="team">
     <h2>Meet the Team</h2>
+    <p class="sub">The people behind TYP Careers</p>
     <div class="grid" id="teamGrid"></div>
   </section>
 
   <section class="sec reveal">
     <h2>Frequently Asked Questions</h2>
+    <p class="sub">Quick answers to common questions</p>
     <details class="card"><summary>Can freshers apply?</summary><p>Yes. Apply for roles that match your skills.</p></details>
     <details class="card"><summary>What should my resume include?</summary><p>Contact details, education, skills and projects.</p></details>
     <details class="card"><summary>Is there an application fee?</summary><p>Genuine employers do not charge a fee. Never pay for a job offer.</p></details>
   </section>
 
-  <footer class="dark"><span class="brand logoBrand"></span><p>Your next opportunity starts here.</p></footer>
+  <footer class="dark"><span class="brand logoBrand"></span><p>Take your place in the world of work.</p></footer>
 </div>
 
 <script>
-const BRAND = "Job Portal";
+const BRAND = '<span class="mark">TYP</span>Careers';
 const TEAM = [
   { name: "Saipriya Thota", role: "Founder", email: "saipriyathota30@gmail.com" },
   { name: "Yasaswini Nandini Yarramreddy", role: "Co-Founder & Developer", email: "yarramreddyyashaswini99@gmail.com" },
@@ -194,8 +211,7 @@ let token = localStorage.getItem("token"), role = localStorage.getItem("role");
 let saved = JSON.parse(localStorage.getItem("saved") || "[]");
 let isRegister = false, postings = [], apps = [], selected = null, last = "";
 
-document.querySelectorAll(".logoBrand").forEach((b, i) => b.innerHTML =
-  `<svg viewBox="0 0 48 48"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M24 24c0-3 5-3 5 1 0 6-11 7-11-2 0-10 18-11 18 2 0 16-28 17-28-2C8 3 42 1 43 23" fill="none" stroke="url(#g${i})" stroke-width="5" stroke-linecap="round"/></svg>${BRAND}`);
+document.querySelectorAll(".logoBrand").forEach(b => b.innerHTML = BRAND);
 $("teamGrid").innerHTML = TEAM.map(t => `<div class="card"><div class="avatar">${t.name.split(" ").filter((_, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join("")}</div>
   <b>${t.name}</b><p class="muted" style="margin:2px 0">${t.role}</p><a href="mailto:${t.email}">${t.email}</a></div>`).join("");
 
@@ -213,7 +229,7 @@ function show() {
   $("portal").hidden = !inside;
   if (!inside) return;
   $("postSec").hidden = role !== "recruiter";
-  $("heroTitle").textContent = role === "recruiter" ? "Hire the right talent" : "Find your next opportunity";
+  $("heroTitle").textContent = role === "recruiter" ? "Hire the right talent" : "Take your place in the world of work";
   last = "";
   render();
   load();
